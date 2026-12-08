@@ -42,8 +42,6 @@ training time, and trainable parameters.
 
 ## Method
 
-**Stage 0, baseline:** the pruned checkpoint as is.
-
 **Stage 1, recovery** (same 5-epoch budget for both methods):
 
 | Method | What trains | Grid |
@@ -68,40 +66,6 @@ quantizes the merged (base plus adapter) weight.
 Quantized: the patch-embedding conv, all attention and MLP linear layers, the classifier head, and the attention query,
 key, value, and softmax-probability tensors. LayerNorm, softmax, GELU, and residual additions stay in floating point.
 
-## Results
-
-Top-1 accuracy (%) on the 50k validation set, one seed per cell.
-
-**Recovery**
-
-| Model | Pruned | LoRA | Full FT | LoRA trainable params | Selected (LoRA / Full) |
-|---|---|---|---|---|---|
-| tiny | 34.35 | 62.33 | 64.19 | 709k (18%) | rank 16, lr 1e-3 / lr 1e-4 |
-| small | 58.17 | 73.10 | 73.68 | 1.42M (9.5%) | rank 16, lr 5e-4 / lr 1e-4 |
-| base | 58.43 | 76.56 | 77.11 | 1.80M (3.1%) | rank 8, lr 5e-4 / lr 3e-5 |
-
-LoRA trainable counts include the classifier head.
-
-**Quantization** (accuracy, with loss from that method's FP32 in brackets)
-
-| Model | Recovery | FP32 | PTQ | QAT |
-|---|---|---|---|---|
-| tiny | LoRA | 62.33 | 61.72 (−0.61) | 61.98 (−0.35) |
-| tiny | Full FT | 64.19 | 63.64 (−0.55) | 63.95 (−0.24) |
-| small | LoRA | 73.10 | 72.83 (−0.27) | 72.73 (−0.37) |
-| small | Full FT | 73.68 | 73.42 (−0.26) | 73.45 (−0.23) |
-| base | LoRA | 76.56 | 76.24 (−0.32) | 76.31 (−0.25) |
-| base | Full FT | 77.11 | 76.73 (−0.38) | 76.84 (−0.27) |
-
-**Training time** (seconds, best trial)
-
-| Model | Recovery: LoRA | Recovery: Full FT | PTQ calibration | QAT: LoRA | QAT: Full FT |
-|---|---|---|---|---|---|
-| tiny | 593 | 593 | 6.8 / 6.6 | 286 | 291 |
-| small | 625 | 587 | 5.0 / 4.9 | 446 | 453 |
-| base | 953 | 813 | 5.3 / 5.0 | 858 | 870 |
-
-PTQ calibration is listed as LoRA / Full FT. Times include data loading and exclude evaluation.
 
 **Takeaways**
 
