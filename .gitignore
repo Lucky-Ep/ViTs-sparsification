@@ -1,0 +1,31 @@
+# Credentials and machine-local settings
+.hf_token
+.env
+.env.*
+!.env.example
+.vscode/
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.ipynb_checkpoints/
+
+# Model weights, datasets, and experiment outputs
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.zip
+*.arrow
+/pruning/datasets/cifar10/
+/pruning/cifar10/sample_images/*
+!/pruning/cifar10/sample_images/README.md
+runs/
+artifacts/
+reports/
+outputs/

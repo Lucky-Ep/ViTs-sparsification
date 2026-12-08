@@ -1,0 +1,8 @@
+# CUDA alternative to requirements.txt / requirements-data.txt, not an add-on to their CPU pins.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.9.1+cu128
+torchvision==0.24.1+cu128
+transformers==4.57.6
+safetensors>=0.4.3,<1
+numpy>=1.26,<3
+Pillow>=10,<13
