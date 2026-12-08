@@ -16,6 +16,12 @@ When integrating the downstream code, document the exact input checkpoint, train
 
 
 The training and evaluation of this sector was completed on HPC.
+The code files assumes weight are like so.
+weights
+    ├── tiny-ista/       model.safetensors, config.json
+    ├── small-ista/      model.safetensors, config.json
+    └── base-ista/       model.safetensors, config.json
+
 # LoRA vs Full Fine-Tuning and PTQ vs QAT on ISTA-Pruned DeiT (ImageNet-1k)
 
 Benchmark for recovering accuracy in pruned Vision Transformers and then compressing them to INT8.
@@ -110,7 +116,7 @@ PTQ calibration is listed as LoRA / Full FT. Times include data loading and excl
 ### On the NYU Torch cluster
 
 The scripts use a Singularity container with an ext3 overlay for Python packages. Replace `NETID`, `YOUR_ACCOUNT`, and
-`PARTITION` with your own. Only some partitions are available per account (here, A100 partitions) and they need a GPU request.
+`PARTITION` with your own
 
 1. **Upload**:
     Assumes this layout
