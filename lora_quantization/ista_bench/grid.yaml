@@ -1,0 +1,35 @@
+models:
+  tiny:  {dir: tiny-ista,  batch_size: 256, accum_steps: 1}
+  small: {dir: small-ista, batch_size: 192, accum_steps: 1}
+  base:  {dir: base-ista,  batch_size: 96,  accum_steps: 2}
+  # add "num_heads: N" to a model if --inspect reports the wrong head count
+
+preprocess:   # DeiT defaults
+  size: 224
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+lora_train_head: true
+
+recovery:     # equal epoch budget for both methods
+  lora:
+    epochs: 5
+    weight_decay: 0.01
+    grid: {rank: [4, 8, 16], lr: [5.0e-4, 1.0e-3]}
+  full:
+    epochs: 5
+    weight_decay: 0.05
+    grid: {lr: [1.0e-5, 3.0e-5, 1.0e-4]}
+
+quantization:
+  include_unrecovered: false   # true also runs PTQ/QAT straight on the pruned weights
+  ptq:
+    per_channel: [true, false]
+    observer: [minmax, percentile]
+    percentile: 99.99
+  qat:
+    epochs: 2
+    weight_decay: 0.0
+    per_channel: [true, false]
+    lr_full: [2.0e-6, 1.0e-5]
+    lr_lora: [1.0e-4, 5.0e-4]

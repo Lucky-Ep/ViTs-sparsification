@@ -1,0 +1,9 @@
+torch>=2.2
+torchvision
+safetensors
+datasets>=2.19
+huggingface_hub
+numpy
+pandas
+pyyaml
+pillow
