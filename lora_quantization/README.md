@@ -149,11 +149,6 @@ The scripts use a Singularity container with an ext3 overlay for Python packages
    ```
    If a job hits its time limit, resubmit the same command
 
-5. **Collect results:**
-   ```bash
-   singularity exec --overlay env.ext3:ro /share/apps/images/cuda12.1.1-cudnn8.9.0-devel-ubuntu22.04.2.sif /bin/bash -c 'source env.sh; python bench.py --report'
-   rsync -avP --exclude='*.pt' NETID@login.torch.hpc.nyu.edu:/scratch/NETID/ista/ista_bench/results/ ./results/
-   ```
 
 ### On any machine with a GPU
 
