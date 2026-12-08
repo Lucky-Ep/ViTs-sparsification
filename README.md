@@ -1,3 +1,6 @@
+# Project Overview
+This repository compresses Vision Transformers (DeiT) by removing half of each feed-forward layer's neurons. It chooses the neurons to keep with a reconstruction-based ISTA (iterative shrinkage-thresholding) method, refits their gates, and rebuilds the layers as a smaller dense model, with no full-network training. It then compares LoRA against full fine-tuning for recovering accuracy, and post-training quantization against quantization-aware training for INT8, reporting accuracy, trainable parameters and training time.
+
 # DeiT Compression
 
 Structured feed-forward network (FFN) pruning for DeiT vision transformers. The project compares magnitude pruning and gradient-based recovery with layer-by-layer neuron selection and gate refitting using ISTA. It includes CIFAR-10 experiments and an ImageNet-1K comparison across DeiT-Tiny, Small, and Base.
